@@ -154,6 +154,8 @@ ul.check li::before{content:"";position:absolute;left:0;top:.5em;width:14px;heig
 .hours li span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
 .hours li.today{color:var(--felt);font-weight:600}.hours li.today span:last-child{color:var(--felt)}
 
+.map{margin-top:24px;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/10;background:var(--surface)}
+.map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.85) invert(.92) hue-rotate(160deg) contrast(.95) brightness(.95)}
 .cta-band{text-align:center;background:radial-gradient(70% 120% at 50% 100%,rgba(31,192,140,.22),transparent 70%)}
 .cta-band .wrap{max-width:760px}
 
