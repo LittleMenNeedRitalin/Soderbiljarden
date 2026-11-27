@@ -1,8 +1,13 @@
-﻿<!DOCTYPE html>
+﻿@inject IConfiguration Config
+<!DOCTYPE html>
 <html lang="sv">
 
 <head>
     <meta charset="utf-8" />
+    @if (Config.GetValue<bool>("Site:NoIndex"))
+    {
+        <meta name="robots" content="noindex, nofollow" />
+    }
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#06100c" />
     <meta name="description" content="Söderbiljarden på Bondegatan 18 på Södermalm sedan 1969. Över 800 kvm med biljard, dart, flipper, shuffleboard och två barer." />
