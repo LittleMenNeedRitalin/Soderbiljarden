@@ -1,0 +1,81 @@
+﻿name: Publicera testsajt till GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  PROJECT: Soderbiljarden/Soderbiljarden/Soderbiljarden.csproj
+  BASE_PATH: /${{ github.event.repository.name }}/
+  PAGES: "/ biljard dart flipper shuffleboard foretag bokning not-found"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Publish
+        run: dotnet publish "$PROJECT" -c Release -o publish
+
+      - name: Starta appen
+        working-directory: publish
+        env:
+          ASPNETCORE_URLS: http://localhost:5000
+          ASPNETCORE_ENVIRONMENT: Production
+          Site__NoIndex: "true"
+        run: |
+          nohup dotnet Soderbiljarden.dll > ../app.log 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:5000/ > /dev/null && break; sleep 1; done
+
+      - name: Generera statiska sidor
+        run: |
+          mkdir -p site
+          cp -r publish/wwwroot/. site/
+          cd site
+          for p in $PAGES; do
+            # Hämta sidan plus alla resurser (fingeravtryckta css/js m.m.)
+            wget -q -p -nH -e robots=off "http://localhost:5000/${p#/}" || true
+            if [ "$p" = "/" ]; then
+              curl -sf http://localhost:5000/ -o index.html
+            else
+              rm -f "$p"
+              mkdir -p "$p"
+              curl -sf "http://localhost:5000/$p" -o "$p/index.html"
+            fi
+          done
+          cp not-found/index.html 404.html
+          find . -name "*.html" -exec sed -i "s|<base href=\"/\" />|<base href=\"$BASE_PATH\" />|" {} +
+          touch .nojekyll
+
+      - name: Applogg
+        if: always()
+        run: cat app.log || true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
