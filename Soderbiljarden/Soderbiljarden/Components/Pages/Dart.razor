@@ -1,0 +1,13 @@
+@page "/dart"
+
+<PageTitle>Spela dart på Söderbiljarden i Stockholm</PageTitle>
+
+<PageHero Image="dart.jpg" Eyebrow="Dart" Lead="Precision, gemenskap och en avslappnad stämning, för både nybörjare och rutinerade spelare. Brädorna byts ut regelbundet.">
+    <Title>Spela dart på Söderbiljarden</Title>
+    <ChildContent><div class="btns"><a class="btn primary" href="bokning/dart">Boka dartbana</a></div></ChildContent>
+</PageHero>
+
+<section><div class="wrap grid g2">
+    <PriceCard Title="Drop-in" Rows="@(new[] { ("Mån–Tors", "per bana, obegränsad tid", "150 kr"), ("Fre–Lör", "per bana och timme", "200 kr") })" />
+    <PriceCard Title="Bokning" Rows="@(new[] { ("Mån–Tors", "per bana och timme", "200 kr") })" Note="Fredag–lördag tar vi inte emot bokningar, då gäller endast drop-in." />
+</div></section>

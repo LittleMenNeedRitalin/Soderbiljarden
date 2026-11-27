@@ -1,0 +1,162 @@
+@inject ApiClient Api
+
+@if (_state == State.Sent)
+{
+    <div class="success" role="status">
+        <h3>Din förfrågan har skickats!</h3>
+        <p>Din bokning är preliminär tills du har fått den bekräftad av oss.</p>
+        <button class="btn" @onclick="Reset">Ny bokning</button>
+    </div>
+}
+else
+{
+    <EditForm EditContext="_ctx" OnValidSubmit="Submit" class="form booking" FormName="booking">
+        <DataAnnotationsValidator />
+
+        <fieldset>
+            <legend>1 · Vad vill ni boka?</legend>
+            <div class="row3">
+                @if (Activity is Activity.Biljard or Activity.Flera)
+                {
+                    <div class="field">
+                        <label for="b">Antal biljardbord @(Activity == Activity.Biljard ? "*" : "")</label>
+                        <select id="b" value="@_bord" @onchange="OnBord">
+                            @if (Activity == Activity.Flera) { <option value="0">Inga</option> }
+                            @for (var i = 1; i <= 13; i++) { <option value="@i">@i</option> }
+                            <option value="vip">Vip-rummet</option>
+                        </select>
+                    </div>
+                }
+                @if (Activity is Activity.Dart or Activity.Flera)
+                {
+                    <div class="field">
+                        <label for="d">Antal dartbanor @(Activity == Activity.Dart ? "*" : "")</label>
+                        <InputSelect id="d" @bind-Value="_m.Dartbanor">
+                            @if (Activity == Activity.Flera) { <option value="0">Inga</option> }
+                            @for (var i = 1; i <= 10; i++) { <option value="@i">@i</option> }
+                        </InputSelect>
+                    </div>
+                }
+                @if (Activity is Activity.Shuffleboard or Activity.Flera)
+                {
+                    <div class="field">
+                        <label for="s">Antal shuffleboards @(Activity == Activity.Shuffleboard ? "*" : "")</label>
+                        <InputSelect id="s" @bind-Value="_m.Shuffleboards">
+                            @if (Activity == Activity.Flera) { <option value="0">Inga</option> }
+                            <option value="1">1</option><option value="2">2</option>
+                        </InputSelect>
+                    </div>
+                }
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>2 · När?</legend>
+            <div class="row3">
+                <div class="field">
+                    <label for="dt">Datum *</label>
+                    <InputDate id="dt" TValue="DateTime?" @bind-Value="Datum" min="@Venue.Today.ToString("yyyy-MM-dd")" />
+                    <ValidationMessage For="() => _m.Datum" />
+                </div>
+                <div class="field">
+                    <label for="tm">Tid *</label>
+                    <InputSelect id="tm" @bind-Value="_m.Tid">
+                        <option value="">Välj tid</option>
+                        @foreach (var s in _slots) { <option value="@s">@s</option> }
+                    </InputSelect>
+                    <ValidationMessage For="() => _m.Tid" />
+                </div>
+                <div class="field">
+                    <label for="h">Antal timmar</label>
+                    <InputSelect id="h" @bind-Value="_m.Timmar">
+                        @for (var i = 1; i <= 6; i++) { <option value="@i">@i @(i == 1 ? "timme" : "timmar")</option> }
+                    </InputSelect>
+                </div>
+            </div>
+            <p class="hint">Fredag–lördag är endast VIP-rummet bokningsbart (minst 3 timmar). Dart och shuffleboard är då endast drop-in. Söndag har vi stängt.</p>
+        </fieldset>
+
+        <fieldset>
+            <legend>3 · Era uppgifter</legend>
+            <div class="field"><label for="n">Namn *</label><InputText id="n" @bind-Value="_m.Namn" autocomplete="name" /><ValidationMessage For="() => _m.Namn" /></div>
+            <div class="row2">
+                <div class="field"><label for="e">Email *</label><InputText id="e" type="email" @bind-Value="_m.Email" autocomplete="email" /><ValidationMessage For="() => _m.Email" /></div>
+                <div class="field"><label for="t">Telefonnummer *</label><InputText id="t" type="tel" @bind-Value="_m.Telefon" autocomplete="tel" /><ValidationMessage For="() => _m.Telefon" /></div>
+            </div>
+            <div class="field"><label for="o">Övriga önskemål</label><InputTextArea id="o" rows="3" placeholder="Inga övriga önskemål" @bind-Value="_m.Onskemal" /></div>
+        </fieldset>
+
+        <div class="quote">
+            <div>
+                <span class="muted">Uppskattat pris</span>
+                @if (_error is not null) { <strong class="error">@_error</strong> }
+                else { <strong>@(_total > 0 ? $"{_total:N0} kr".Replace(',', ' ') : "–")</strong> }
+            </div>
+            <button class="btn primary" type="submit" disabled="@(_state == State.Sending)">@(_state == State.Sending ? "Skickar…" : "Skicka bokningsförfrågan")</button>
+        </div>
+        <p class="hint">Din bokning är preliminär tills du har fått den bekräftad av oss.</p>
+        @if (_state == State.Failed) { <p class="error" role="alert">Något gick fel. Ring oss gärna på 08-640 42 65.</p> }
+    </EditForm>
+}
+
+@code {
+    [Parameter] public Activity Activity { get; set; }
+
+    enum State { Idle, Sending, Sent, Failed }
+    State _state;
+    BookingRequest _m = new();
+    EditContext _ctx = default!;
+    string _bord = "1";
+    string[] _slots = [];
+    int _total; string? _error;
+
+    DateTime? Datum
+    {
+        get => _m.Datum;
+        set
+        {
+            _m.Datum = value;
+            _slots = value is { } d ? Venue.TimeSlots(d).ToArray() : [];
+            if (_m.Tid is not null && !_slots.Contains(_m.Tid)) _m.Tid = null;
+            if (value is { } v && Venue.IsWeekend(v) && _m.Timmar < Venue.VipMinHours) _m.Timmar = Venue.VipMinHours;
+            Recalc();
+        }
+    }
+
+    protected override void OnParametersSet() => Reset();
+
+    void Reset()
+    {
+        _m = new BookingRequest
+        {
+            Activity = Activity.ToString(),
+            Biljardbord = Activity == Activity.Biljard ? 1 : 0,
+            Dartbanor = Activity == Activity.Dart ? 1 : 0,
+            Shuffleboards = Activity == Activity.Shuffleboard ? 1 : 0,
+        };
+        _ctx = new EditContext(_m);
+        _ctx.OnFieldChanged += (_, _) => Recalc();
+        _bord = Activity == Activity.Flera ? "0" : "1";
+        _slots = []; _total = 0; _error = null; _state = State.Idle;
+    }
+
+    void OnBord(ChangeEventArgs e)
+    {
+        _bord = e.Value?.ToString() ?? "0";
+        _m.VipRum = _bord == "vip";
+        _m.Biljardbord = int.TryParse(_bord, out var n) ? n : 0;
+        Recalc();
+    }
+
+    void Recalc() => (_total, _error) = Venue.Quote(_m);
+
+    async Task Submit()
+    {
+        Recalc();
+        var any = _m.Biljardbord + _m.Dartbanor + _m.Shuffleboards > 0 || _m.VipRum;
+        if (_error is not null) return;
+        if (!any) { _error = "Välj minst en aktivitet."; return; }
+        _state = State.Sending;
+        _state = await Api.SendBookingAsync(_m) ? State.Sent : State.Failed;
+    }
+}

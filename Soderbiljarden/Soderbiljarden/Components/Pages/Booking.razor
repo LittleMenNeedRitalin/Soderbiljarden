@@ -1,0 +1,49 @@
+@page "/bokning"
+@page "/bokning/{Kind}"
+
+<PageTitle>Bokning – Söderbiljarden</PageTitle>
+
+@if (_activity is null)
+{
+    <PageHero Image="foretag.jpg" Eyebrow="Bokning" Lead="Boka bord och aktiviteter i förväg, för after work, födelsedagar eller en kväll ut. Ring eller mejla för större grupper och event.">
+        <Title>Boka aktiviteter på Söderbiljarden</Title>
+        <ChildContent><p class="muted">08-640 42 65 · info@soderbiljarden.se</p></ChildContent>
+    </PageHero>
+    <section><div class="wrap">
+        <div class="grid g3">
+            <a class="card pad reveal pick" href="bokning/biljard"><img class="icon" src="images/biljard-ikon.png" alt="" loading="lazy" /><h3>Boka biljardbord</h3><span class="more">Boka →</span></a>
+            <a class="card pad reveal pick" href="bokning/dart"><img class="icon" src="images/dart-ikon.png" alt="" loading="lazy" /><h3>Boka darttavlor</h3><span class="more">Boka →</span></a>
+            <a class="card pad reveal pick" href="bokning/shuffleboard"><img class="icon" src="images/shuffleboard-ikon.png" alt="" loading="lazy" /><h3>Boka shuffleboards</h3><span class="more">Boka →</span></a>
+        </div>
+        <div class="btns center"><a class="btn ghost" href="bokning/aktiviteter">Boka flera aktiviteter samtidigt</a></div>
+    </div></section>
+}
+else
+{
+    <section class="book-head"><div class="wrap narrow">
+        <a class="back" href="bokning">← Alla bokningar</a>
+        <h1>@_title</h1>
+        <p class="muted">Skicka en bokningsförfrågan online, eller ring 08-640 42 65.</p>
+        <ul class="chips">@foreach (var p in _prices) { <li>@p</li> }</ul>
+    </div></section>
+    <section class="pt0"><div class="wrap narrow"><BookingForm Activity="_activity.Value" @rendermode="InteractiveWebAssembly" /></div></section>
+}
+
+@code {
+    [Parameter] public string? Kind { get; set; }
+    Activity? _activity;
+    string _title = "";
+    string[] _prices = [];
+
+    protected override void OnParametersSet()
+    {
+        (_activity, _title, _prices) = Kind?.ToLowerInvariant() switch
+        {
+            "biljard" => (Activity.Biljard, "Boka biljardbord", new[] { "Mån–Tors 280 kr per bord och timme", "Fre–Lör: endast VIP-rummet, 600 kr/tim, minst 3 timmar" }),
+            "dart" => (Activity.Dart, "Boka dart på Söderbiljarden", new[] { "Mån–Tors 200 kr per bana och timme", "Fre–Lör: endast drop-in" }),
+            "shuffleboard" => (Activity.Shuffleboard, "Boka shuffleboard på Söderbiljarden", new[] { "Mån–Tors 250 kr per bord och timme", "Fre–Lör: endast drop-in" }),
+            "aktiviteter" => (Activity.Flera, "Boka flera aktiviteter samtidigt", new[] { "Biljard 280 kr/bord/tim", "Dart 200 kr/bana/tim", "Shuffleboard 250 kr/bord/tim", "Fre–Lör: endast VIP-rummet" }),
+            _ => ((Activity?)null, "", Array.Empty<string>()),
+        };
+    }
+}

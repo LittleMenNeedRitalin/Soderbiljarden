@@ -1,0 +1,49 @@
+﻿@inherits LayoutComponentBase
+
+<a class="skip" href="#main">Hoppa till innehåll</a>
+
+<SiteHeader @rendermode="InteractiveWebAssembly" />
+
+<main id="main">@Body</main>
+
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="foot-top">
+            <img src="images/logo.png" alt="Söderbiljarden" class="foot-logo" />
+            <p class="foot-claim">Södermalms vardagsrum<br />för biljard, dart och flipper.</p>
+        </div>
+        <div class="foot-grid">
+            <div>
+                <h4>Spela</h4>
+                <ul>
+                    <li><a href="biljard">Biljard</a></li>
+                    <li><a href="dart">Dart</a></li>
+                    <li><a href="flipper">Flipper</a></li>
+                    <li><a href="shuffleboard">Shuffleboard</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Hitta hit</h4>
+                <p>Bondegatan 18<br />Stockholm<br /><span class="muted">T-bana Medborgarplatsen</span></p>
+            </div>
+            <div>
+                <h4>Kontakt</h4>
+                <p><a href="tel:+4686404265">08-640 42 65</a><br /><a href="tel:+46708404265">0708-40 42 65</a><br /><a href="mailto:info@soderbiljarden.se">info@soderbiljarden.se</a></p>
+            </div>
+            <div>
+                <h4>Följ oss</h4>
+                <div class="social">
+                    <a href="https://www.facebook.com/soderbiljarden" aria-label="Facebook" target="_blank" rel="noopener"><img src="images/facebookIconWhite.png" alt="" /></a>
+                    <a href="https://www.instagram.com/soderbiljarden/" aria-label="Instagram" target="_blank" rel="noopener"><img src="images/instagramIconWhite.png" alt="" /></a>
+                </div>
+            </div>
+        </div>
+        <p class="copy">Copyright © Söderbiljarden · Åldersgräns 20 år om du inte kommer i målsmans sällskap.</p>
+    </div>
+</footer>
+
+<div id="blazor-error-ui" data-nosnippet>
+    Ett fel inträffade.
+    <a href="." class="reload">Ladda om</a>
+    <span class="dismiss">🗙</span>
+</div>

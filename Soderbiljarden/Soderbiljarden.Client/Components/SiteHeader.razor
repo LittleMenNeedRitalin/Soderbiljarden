@@ -1,0 +1,29 @@
+@implements IDisposable
+@inject NavigationManager Nav
+
+<header class="site-header @(_menu ? "menu-open" : "")">
+    <div class="wrap bar">
+        <a href="" class="brand" aria-label="Söderbiljarden, startsida"><img src="images/logo.png" alt="Söderbiljarden" /></a>
+
+        <nav id="nav" aria-label="Huvudmeny">
+            <NavLink href="biljard">Biljard</NavLink>
+            <NavLink href="dart">Dart</NavLink>
+            <NavLink href="flipper">Flipper</NavLink>
+            <NavLink href="shuffleboard">Shuffleboard</NavLink>
+            <NavLink href="foretag">Företag</NavLink>
+            <NavLink class="cta" href="bokning">Boka bord</NavLink>
+        </nav>
+
+        <button class="burger" aria-label="Meny" aria-expanded="@_menu" aria-controls="nav" @onclick="() => _menu = !_menu">
+            <span></span><span></span>
+        </button>
+    </div>
+</header>
+
+@code {
+    bool _menu;
+
+    protected override void OnInitialized() => Nav.LocationChanged += OnNav;
+    void OnNav(object? s, Microsoft.AspNetCore.Components.Routing.LocationChangedEventArgs e) { _menu = false; StateHasChanged(); }
+    public void Dispose() => Nav.LocationChanged -= OnNav;
+}

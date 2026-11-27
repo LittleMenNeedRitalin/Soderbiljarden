@@ -1,0 +1,16 @@
+<div class="card pad reveal">
+    <h3>@Title</h3>
+    <div class="prices">
+        @foreach (var (day, what, price) in Rows)
+        {
+            <div class="price-row"><div><b>@day</b><span>@what</span></div><strong>@price</strong></div>
+        }
+    </div>
+    @if (Note is not null) { <p class="note">@Note</p> }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public (string Day, string What, string Price)[] Rows { get; set; } = [];
+    [Parameter] public string? Note { get; set; }
+}

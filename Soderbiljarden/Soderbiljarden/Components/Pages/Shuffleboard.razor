@@ -1,0 +1,19 @@
+@page "/shuffleboard"
+
+<PageTitle>Shuffleboard på Söderbiljarden</PageTitle>
+
+<PageHero Image="shuffle.jpg" Eyebrow="Shuffleboard" Lead="Ett spel som passar både nybörjare och tävlingsspelare.">
+    <Title>Shuffleboard på Söderbiljarden</Title>
+    <ChildContent><div class="btns"><a class="btn primary" href="bokning/shuffleboard">Boka shuffleboard</a></div></ChildContent>
+</PageHero>
+
+<section><div class="wrap split">
+    <div class="reveal">
+        <h2>Som curling, fast på ett bord</h2>
+        <p>Shuffleboard spelas på långa träbord belagda med silikon och sand. Hos oss på Bondegatan 18 finns två bord, tillverkade av Hudson.</p>
+    </div>
+    <div class="stack">
+        <PriceCard Title="Drop-in" Rows="@(new[] { ("Mån–Tors", "per bord och timme", "200 kr"), ("Fre–Lör", "per bord och timme", "300 kr") })" />
+        <PriceCard Title="Bokning" Rows="@(new[] { ("Mån–Tors", "per bord och timme", "250 kr") })" Note="Fredag–lördag tar vi inte emot bokningar, då gäller endast drop-in." />
+    </div>
+</div></section>

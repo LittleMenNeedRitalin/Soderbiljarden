@@ -1,0 +1,32 @@
+@inject ApiClient Api
+
+@if (_state == State.Sent)
+{
+    <div class="success" role="status"><h3>Ditt meddelande har skickats!</h3><p>Vi återkommer så snart vi kan.</p></div>
+}
+else
+{
+    <EditForm Model="_m" OnValidSubmit="Submit" class="form" FormName="contact">
+        <DataAnnotationsValidator />
+        <div class="field"><label for="n">Namn *</label><InputText id="n" @bind-Value="_m.Namn" autocomplete="name" /><ValidationMessage For="() => _m.Namn" /></div>
+        <div class="row2">
+            <div class="field"><label for="e">Email *</label><InputText id="e" type="email" @bind-Value="_m.Email" autocomplete="email" /><ValidationMessage For="() => _m.Email" /></div>
+            <div class="field"><label for="t">Telefonnummer *</label><InputText id="t" type="tel" @bind-Value="_m.Telefon" autocomplete="tel" /><ValidationMessage For="() => _m.Telefon" /></div>
+        </div>
+        <div class="field"><label for="m">Meddelande *</label><InputTextArea id="m" rows="5" @bind-Value="_m.Meddelande" /><ValidationMessage For="() => _m.Meddelande" /></div>
+        @if (_state == State.Failed) { <p class="error" role="alert">Något gick fel. Ring oss gärna på 08-640 42 65 istället.</p> }
+        <button class="btn primary" type="submit" disabled="@(_state == State.Sending)">@(_state == State.Sending ? "Skickar…" : "Skicka meddelande")</button>
+    </EditForm>
+}
+
+@code {
+    enum State { Idle, Sending, Sent, Failed }
+    State _state;
+    readonly ContactRequest _m = new();
+
+    async Task Submit()
+    {
+        _state = State.Sending;
+        _state = await Api.SendContactAsync(_m) ? State.Sent : State.Failed;
+    }
+}

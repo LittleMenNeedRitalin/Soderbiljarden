@@ -1,0 +1,19 @@
+<ul class="hours">
+    @foreach (var (label, days) in Groups)
+    {
+        <li class="@(days.Contains(_today) ? "today" : "")">
+            <span>@label</span><span>@Venue.Label(days[0])</span>
+        </li>
+    }
+</ul>
+
+@code {
+    static readonly (string, DayOfWeek[])[] Groups =
+    [
+        ("Måndag", [DayOfWeek.Monday]),
+        ("Tisdag – Torsdag", [DayOfWeek.Tuesday, DayOfWeek.Wednesday, DayOfWeek.Thursday]),
+        ("Fredag – Lördag", [DayOfWeek.Friday, DayOfWeek.Saturday]),
+        ("Söndag", [DayOfWeek.Sunday]),
+    ];
+    DayOfWeek _today = Venue.Today.DayOfWeek;
+}
