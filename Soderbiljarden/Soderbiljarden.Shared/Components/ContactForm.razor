@@ -15,6 +15,7 @@ else
         </div>
         <div class="field"><label for="m">Meddelande *</label><InputTextArea id="m" rows="5" @bind-Value="_m.Meddelande" /><ValidationMessage For="() => _m.Meddelande" /></div>
         @if (_state == State.Failed) { <p class="error" role="alert">Något gick fel. Ring oss gärna på 08-640 42 65 istället.</p> }
+        @if (Api.Demo) { <p class="hint demo">Testläge: ingenting skickas på riktigt från den här sajten.</p> }
         <button class="btn primary" type="submit" disabled="@(_state == State.Sending)">@(_state == State.Sending ? "Skickar…" : "Skicka meddelande")</button>
     </EditForm>
 }

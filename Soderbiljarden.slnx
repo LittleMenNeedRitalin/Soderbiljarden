@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="Soderbiljarden/Soderbiljarden.Client/Soderbiljarden.Client.csproj" />
+  <Project Path="Soderbiljarden/Soderbiljarden.Shared/Soderbiljarden.Shared.csproj" />
+  <Project Path="Soderbiljarden/Soderbiljarden.Static/Soderbiljarden.Static.csproj" />
   <Project Path="Soderbiljarden/Soderbiljarden/Soderbiljarden.csproj" />
 </Solution>

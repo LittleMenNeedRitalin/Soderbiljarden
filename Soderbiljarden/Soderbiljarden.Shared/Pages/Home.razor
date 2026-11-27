@@ -10,7 +10,7 @@
             <a class="btn primary" href="bokning">Bokningsförfrågan</a>
             <a class="btn ghost" href="#spel">Se aktiviteter</a>
         </div>
-        <OpenStatus @rendermode="InteractiveWebAssembly" />
+        <OpenStatus @rendermode="Mode" />
     </ChildContent>
 </PageHero>
 
@@ -62,3 +62,8 @@
     <p>Skicka en bokningsförfrågan eller ring hallen. Övriga frågor? Mejla info@soderbiljarden.se eller ring 08-640 42 65.</p>
     <div class="btns center"><a class="btn primary" href="bokning">Bokningsförfrågan</a></div>
 </div></section>
+
+@code {
+    // Statisk SSR i Web App: gör komponenten interaktiv. I den fristående WASM-appen är allt redan interaktivt.
+    IComponentRenderMode? Mode => RendererInfo.IsInteractive ? null : InteractiveWebAssembly;
+}

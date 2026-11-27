@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+
+  <!-- Fristående WebAssembly-app utan server. Används för testsajten på GitHub Pages. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Soderbiljarden.Static</RootNamespace>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.13" />
+    <ProjectReference Include="..\Soderbiljarden.Shared\Soderbiljarden.Shared.csproj" />
+  </ItemGroup>
+
+  <!-- CSS och bilder delas med serverprojektet: kopieras in före bygget (ignoreras av git). -->
+  <Target Name="SyncSharedAssets" BeforeTargets="BeforeBuild;BeforeRebuild">
+    <ItemGroup>
+      <SharedAsset Include="..\Soderbiljarden\wwwroot\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SharedAsset)" DestinationFiles="@(SharedAsset->'wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

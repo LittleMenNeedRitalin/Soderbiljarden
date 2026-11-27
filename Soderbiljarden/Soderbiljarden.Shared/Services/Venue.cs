@@ -1,6 +1,6 @@
-using Soderbiljarden.Client.Models;
+using Soderbiljarden.Shared.Models;
 
-namespace Soderbiljarden.Client.Services;
+namespace Soderbiljarden.Shared.Services;
 
 /// <summary>Öppettider och prisregler. En enda källa till sanning för hela sajten.</summary>
 public static class Venue

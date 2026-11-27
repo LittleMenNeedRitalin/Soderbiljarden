@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Components.WebAssembly.Hosting;
-using Soderbiljarden.Client.Services;
+using Soderbiljarden.Shared.Services;
 
 var builder = WebAssemblyHostBuilder.CreateDefault(args);
 

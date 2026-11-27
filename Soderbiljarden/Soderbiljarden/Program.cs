@@ -3,8 +3,8 @@ using System.Text;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.HttpOverrides;
-using Soderbiljarden.Client.Models;
-using Soderbiljarden.Client.Services;
+using Soderbiljarden.Shared.Models;
+using Soderbiljarden.Shared.Services;
 using Soderbiljarden.Components;
 using Soderbiljarden.Services;
 
@@ -83,7 +83,7 @@ app.MapPost("/api/contact", async (ContactRequest c, Mailer mail) =>
 
 app.MapRazorComponents<App>()
     .AddInteractiveWebAssemblyRenderMode()
-    .AddAdditionalAssemblies(typeof(Soderbiljarden.Client._Imports).Assembly);
+    .AddAdditionalAssemblies(typeof(Soderbiljarden.Shared._Imports).Assembly);
 
 app.Run();
 

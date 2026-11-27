@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Soderbiljarden.Client.Models;
+namespace Soderbiljarden.Shared.Models;
 
 public enum Activity { Biljard, Dart, Shuffleboard, Flera }
 

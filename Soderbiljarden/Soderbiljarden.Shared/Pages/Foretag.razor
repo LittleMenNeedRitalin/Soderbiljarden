@@ -16,5 +16,9 @@
 <section class="alt"><div class="wrap narrow">
     <h2>Har du några frågor? Hör av dig!</h2>
     <p class="muted">Använd formuläret nedan eller ring 08-640 42 65.</p>
-    <ContactForm @rendermode="InteractiveWebAssembly" />
+    <ContactForm @rendermode="Mode" />
 </div></section>
+
+@code {
+    IComponentRenderMode? Mode => RendererInfo.IsInteractive ? null : InteractiveWebAssembly;
+}

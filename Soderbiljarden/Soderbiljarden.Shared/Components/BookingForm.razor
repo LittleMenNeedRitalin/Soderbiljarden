@@ -95,6 +95,7 @@ else
             <button class="btn primary" type="submit" disabled="@(_state == State.Sending)">@(_state == State.Sending ? "Skickar…" : "Skicka bokningsförfrågan")</button>
         </div>
         <p class="hint">Din bokning är preliminär tills du har fått den bekräftad av oss.</p>
+        @if (Api.Demo) { <p class="hint demo">Testläge: ingenting skickas på riktigt från den här sajten.</p> }
         @if (_state == State.Failed) { <p class="error" role="alert">Något gick fel. Ring oss gärna på 08-640 42 65.</p> }
     </EditForm>
 }

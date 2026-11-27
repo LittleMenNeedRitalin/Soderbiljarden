@@ -361,3 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Kopieras in från serverprojektet vid bygge
+Soderbiljarden/Soderbiljarden.Static/wwwroot/images/
+Soderbiljarden/Soderbiljarden.Static/wwwroot/app.css

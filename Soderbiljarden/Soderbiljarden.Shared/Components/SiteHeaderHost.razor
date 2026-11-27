@@ -1,0 +1,6 @@
+<SiteHeader @rendermode="Mode" />
+
+@code {
+    // Layouts har ingen RendererInfo, så beslutet tas i den här lilla värdkomponenten.
+    IComponentRenderMode? Mode => RendererInfo.IsInteractive ? null : InteractiveWebAssembly;
+}

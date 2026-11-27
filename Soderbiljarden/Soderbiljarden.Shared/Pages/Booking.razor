@@ -26,11 +26,12 @@ else
         <p class="muted">Skicka en bokningsförfrågan online, eller ring 08-640 42 65.</p>
         <ul class="chips">@foreach (var p in _prices) { <li>@p</li> }</ul>
     </div></section>
-    <section class="pt0"><div class="wrap narrow"><BookingForm Activity="_activity.Value" @rendermode="InteractiveWebAssembly" /></div></section>
+    <section class="pt0"><div class="wrap narrow"><BookingForm Activity="_activity.Value" @rendermode="Mode" /></div></section>
 }
 
 @code {
     [Parameter] public string? Kind { get; set; }
+    IComponentRenderMode? Mode => RendererInfo.IsInteractive ? null : InteractiveWebAssembly;
     Activity? _activity;
     string _title = "";
     string[] _prices = [];
